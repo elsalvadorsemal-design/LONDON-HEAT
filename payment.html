@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LONDON HEAT - Confirm Order</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+    </nav>
+
+    <div class="container" style="margin-top: 20px;">
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="step completed">
+                <div class="step-circle">✓</div>
+                <span>Product</span>
+            </div>
+            <div class="step-line completed-line"></div>
+            <div class="step completed">
+                <div class="step-circle">✓</div>
+                <span>Payment</span>
+            </div>
+            <div class="step-line completed-line"></div>
+            <div class="step active">
+                <div class="step-circle">3</div>
+                <span>Confirm</span>
+            </div>
+        </div>
+
+        <h1 style="font-size: 2em; margin-top: 30px;">Confirm Your Order</h1>
+        <p class="subtitle" style="margin-bottom: 5px;">Almost done! Fill in your details below.</p>
+
+        <!-- Order Summary Card -->
+        <div class="order-summary-card" id="order-summary">
+            <div class="order-summary-header">
+                <span>📦 Order Summary</span>
+                <span class="order-id" id="display-order-id"></span>
+            </div>
+            <div class="order-summary-body">
+                <div class="summary-row">
+                    <span class="summary-label">Product</span>
+                    <span class="summary-value" id="summary-product">—</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Payment Method</span>
+                    <span class="summary-value" id="summary-method">—</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmation Form -->
+        <form id="payment-form" class="confirmation-form">
+
+            <div class="form-group">
+                <label for="discord-name">👤 Your Discord Username</label>
+                <input type="text" id="discord-name" name="discord-name" placeholder="e.g. coolplayer#1234" required>
+                <span class="field-hint">We'll contact you here for delivery</span>
+            </div>
+
+            <div class="form-group">
+                <label for="roblox-name">🎮 Your Roblox Username</label>
+                <input type="text" id="roblox-name" name="roblox-name" placeholder="e.g. xXPlayerXx" required>
+                <span class="field-hint">Required to deliver your in-game item</span>
+            </div>
+
+            <div class="form-group">
+                <label for="transaction-id">🔐 Transaction / Reference ID</label>
+                <input type="text" id="transaction-id" name="transaction-id"
+                    placeholder="e.g. T-123456789 or Skrill ref number" required>
+                <span class="field-hint">Copy this from your PayPal/Skrill confirmation email</span>
+            </div>
+
+            <div class="form-group">
+                <label for="product">🛒 Selected Product</label>
+                <select id="product" name="product">
+                    <option value="Custom Name">Custom Name (3€)</option>
+                    <option value="Custom Avatar">Custom Emoji (10€)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="payment-method">💳 Payment Method Used</label>
+                <select id="payment-method" name="payment-method">
+                    <option value="PayPal">PayPal</option>
+                    <option value="Skrill">Skrill</option>
+                </select>
+            </div>
+
+            <!-- Hidden fields -->
+            <input type="hidden" id="order-id" name="order-id">
+
+            <!-- Final Confirmation -->
+            <label class="confirm-checkbox" style="margin: 20px 0;">
+                <input type="checkbox" id="final-confirm-check" required>
+                <span class="checkmark"></span>
+                <span>I confirm all information above is correct and I have completed the payment</span>
+            </label>
+
+            <button type="submit" id="submit-btn" class="btn submit-order-btn">
+                ✅ Submit Order
+            </button>
+
+            <p class="anti-spam-notice" id="anti-spam-notice" style="display: none;">
+                ⏳ Please wait before submitting again...
+            </p>
+        </form>
+
+        <!-- Back Link -->
+        <p style="margin-top: 20px;">
+            <a href="methods.html" class="back-link">← Back to Payment Method</a>
+        </p>
+    </div>
+
+    <!-- MADE BY FOOTER -->
+    <footer class="made-by-footer">
+        <div class="made-by-inner">
+            <div class="made-by-avatar-wrapper">
+                <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="mh (otp_ontop32)" class="made-by-avatar"
+                    id="made-by-avatar">
+            </div>
+            <div class="made-by-text">
+                <span class="made-by-label">Made by</span>
+                <span class="made-by-name">mh (otp_ontop32)</span>
+            </div>
+            <div class="made-by-badge">
+                <a href="https://discord.gg/XSBH6CQf" target="_blank" class="made-by-discord-link">
+                    <img src="https://assets-global.website-files.com/6257adef93867e56f84d3092/636e0a6a49cf127bf92de1e2_icon_clyde_blurple_RGB.png"
+                        alt="Discord" style="width:20px; filter: brightness(0) invert(1);">
+                    Join Discord
+                </a>
+            </div>
+        </div>
+        <div class="made-by-copyright">© 2026 London Heat. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

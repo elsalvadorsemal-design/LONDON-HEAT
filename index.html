@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LONDON HEAT - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a1628 0%, #0d2137 30%, #0d47a1 70%, #1565c0 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        /* Floating orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: 0;
+            animation: floatOrb 8s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: #5865F2;
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: #1976d2;
+            bottom: -80px;
+            left: -80px;
+            animation-delay: 3s;
+        }
+
+        .orb-3 {
+            width: 200px;
+            height: 200px;
+            background: #00bcd4;
+            top: 50%;
+            left: 50%;
+            animation-delay: 5s;
+        }
+
+        @keyframes floatOrb {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            33% {
+                transform: translate(30px, -30px);
+            }
+
+            66% {
+                transform: translate(-20px, 20px);
+            }
+        }
+
+        /* Login card */
+        .login-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 50px 40px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            animation: cardEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .login-logo {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .login-logo span {
+            background: linear-gradient(135deg, #42a5f5, #64b5f6, #90caf9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85em;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .login-desc {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Discord OAuth button */
+        .discord-oauth-btn {
+            width: 100%;
+            padding: 16px 24px;
+            background: #5865F2;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.05em;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 25px rgba(88, 101, 242, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .discord-oauth-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .discord-oauth-btn:hover::before {
+            left: 100%;
+        }
+
+        .discord-oauth-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(88, 101, 242, 0.6);
+            background: #4752c4;
+        }
+
+        .discord-oauth-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .discord-oauth-btn img {
+            width: 26px;
+            filter: brightness(0) invert(1);
+        }
+
+        /* Divider */
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.8em;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+        }
+
+        /* Manual username input */
+        .manual-login {
+            display: flex;
+            gap: 10px;
+        }
+
+        .discord-input {
+            flex: 1;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: white;
+            font-size: 0.95em;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .discord-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .discord-input:focus {
+            border-color: #5865F2;
+            background: rgba(88, 101, 242, 0.1);
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.15);
+        }
+
+        .go-btn {
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #1565c0, #1976d2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1em;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .go-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(21, 101, 192, 0.5);
+        }
+
+        .login-hint {
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.75em;
+        }
+
+        /* Pulse animation for the logo */
+        .pulse-ring {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1565c0, #5865F2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            position: relative;
+            animation: pulseGlow 2s infinite;
+        }
+
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: inherit;
+            animation: pulseExpand 2s infinite;
+            z-index: -1;
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(88, 101, 242, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(88, 101, 242, 0.6);
+            }
+        }
+
+        @keyframes pulseExpand {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        .pulse-ring span {
+            font-size: 2em;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 35px 25px;
+                border-radius: 20px;
+            }
+
+            .login-logo {
+                font-size: 2em;
+            }
+
+            .manual-login {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated background -->
+    <div class="stars" id="stars"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+        <div class="pulse-ring">
+            <span>🔥</span>
+        </div>
+
+        <div class="login-logo">LONDON <span>HEAT</span></div>
+        <div class="login-subtitle">Official Store</div>
+
+        <p class="login-desc">
+            Connect your account to access the shop<br>
+            <small style="color: rgba(255,255,255,0.4);">Connectez-vous pour accéder à la boutique</small>
+        </p>
+
+        <!-- Discord OAuth Primary Button -->
+        <button onclick="loginWithDiscord()" class="discord-btn"
+            style="width: 100%; padding: 12px; margin-bottom: 25px; border-radius: 8px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px; border: none; cursor: pointer; background: #5865F2; color: white; transition: transform 0.2s, background 0.2s;">
+            <img src="https://assets-global.website-files.com/6257adef93867e56f84d3092/636e0a6e9036ecd8a74e5033_icon_clyde_white_RGB.png"
+                alt="Discord" style="width: 24px;">
+            LOGIN WITH DISCORD
+        </button>
+
+        <!-- Login / Register Error Message -->
+        <div id="login-error-msg"
+            style="color: #ff5252; font-size: 0.85em; margin-bottom: 15px; display: none; font-weight: 600;"></div>
+    </div>
+
+    <!-- MADE BY FOOTER -->
+    <footer class="made-by-footer">
+        <div class="made-by-inner">
+            <div class="made-by-avatar-wrapper">
+                <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="mh (otp_ontop32)" class="made-by-avatar"
+                    id="made-by-avatar">
+            </div>
+            <div class="made-by-text">
+                <span class="made-by-label">Made by</span>
+                <span class="made-by-name">mh (otp_ontop32)</span>
+            </div>
+            <div class="made-by-badge">
+                <a href="https://discord.gg/XSBH6CQf" target="_blank" class="made-by-discord-link">
+                    <img src="https://assets-global.website-files.com/6257adef93867e56f84d3092/636e0a6a49cf127bf92de1e2_icon_clyde_blurple_RGB.png"
+                        alt="Discord" style="width:20px; filter: brightness(0) invert(1);">
+                    Join Discord
+                </a>
+            </div>
+        </div>
+        <div class="made-by-copyright">© 2026 London Heat. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = (2 + Math.random() * 3) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // The logic is now handled in script.js via handleManualLogin()
+    </script>
+</body>
+
+</html>

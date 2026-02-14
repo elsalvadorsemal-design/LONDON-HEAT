@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LONDON HEAT - Payment</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+    </nav>
+
+    <div class="container" style="margin-top: 20px;">
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="step completed">
+                <div class="step-circle">✓</div>
+                <span>Product</span>
+            </div>
+            <div class="step-line completed-line"></div>
+            <div class="step active">
+                <div class="step-circle">2</div>
+                <span>Payment</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <div class="step-circle">3</div>
+                <span>Confirm</span>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <h1 style="font-size: 2em; margin-top: 30px;">Choose Payment</h1>
+        <p id="selected-product-title" class="subtitle" style="margin-bottom: 25px;"></p>
+
+        <!-- Payment Method Tabs -->
+        <div class="payment-tabs">
+            <button class="tab-btn" id="tab-paypal" onclick="selectMethod('PayPal')">
+                <span class="tab-icon">💳</span>
+                <span class="tab-label">PayPal</span>
+            </button>
+            <button class="tab-btn" id="tab-skrill" onclick="selectMethod('Skrill')">
+                <span class="tab-icon">💰</span>
+                <span class="tab-label">Skrill</span>
+            </button>
+        </div>
+
+        <!-- PayPal Content Panel -->
+        <div id="paypal-details" class="tab-panel hidden">
+            <div class="payment-card">
+                <div class="payment-card-header">
+                    <span class="payment-badge">PayPal</span>
+                    <span class="security-badge">🔒 Secure</span>
+                </div>
+                <div class="payment-card-body">
+                    <p class="instruction-text">Send the exact amount to:</p>
+                    <div class="payment-address">
+                        <span class="address-text" id="paypal-address">paypal.me/AhmedBabour</span>
+                        <button class="copy-btn" onclick="copyAddress('paypal-address')" title="Copy">📋</button>
+                    </div>
+                    <div class="payment-note">
+                        <span>⚠️</span> Use <strong>Friends & Family</strong> to avoid fees
+                    </div>
+
+                    <!-- Timer -->
+                    <div class="timer-section" id="paypal-timer-section">
+                        <div class="timer-bar">
+                            <div class="timer-fill" id="paypal-timer-fill"></div>
+                        </div>
+                        <p class="timer-text" id="paypal-timer-text">Please complete payment — <span
+                                id="paypal-countdown">60</span>s remaining</p>
+                    </div>
+
+                    <!-- Confirmation Checkbox -->
+                    <label class="confirm-checkbox" id="paypal-checkbox-label">
+                        <input type="checkbox" id="paypal-confirm-check" onchange="checkConfirmation('PayPal')"
+                            disabled>
+                        <span class="checkmark"></span>
+                        <span>I confirm I have sent the payment</span>
+                    </label>
+
+                    <button class="btn proceed-btn" id="paypal-proceed-btn" onclick="proceedToForm('PayPal')" disabled>
+                        <span class="btn-lock" id="paypal-lock">🔒</span>
+                        I've sent the money →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skrill Content Panel -->
+        <div id="skrill-details" class="tab-panel hidden">
+            <div class="payment-card">
+                <div class="payment-card-header">
+                    <span class="payment-badge skrill-badge">Skrill</span>
+                    <span class="security-badge">🔒 Secure</span>
+                </div>
+                <div class="payment-card-body">
+                    <p class="instruction-text">Send the exact amount to:</p>
+                    <div class="payment-address">
+                        <span class="address-text" id="skrill-address">elsalvadorsemal@gmail.com</span>
+                        <button class="copy-btn" onclick="copyAddress('skrill-address')" title="Copy">📋</button>
+                    </div>
+
+                    <!-- Timer -->
+                    <div class="timer-section" id="skrill-timer-section">
+                        <div class="timer-bar">
+                            <div class="timer-fill" id="skrill-timer-fill"></div>
+                        </div>
+                        <p class="timer-text" id="skrill-timer-text">Please complete payment — <span
+                                id="skrill-countdown">60</span>s remaining</p>
+                    </div>
+
+                    <!-- Confirmation Checkbox -->
+                    <label class="confirm-checkbox" id="skrill-checkbox-label">
+                        <input type="checkbox" id="skrill-confirm-check" onchange="checkConfirmation('Skrill')"
+                            disabled>
+                        <span class="checkmark"></span>
+                        <span>I confirm I have sent the payment</span>
+                    </label>
+
+                    <button class="btn proceed-btn" id="skrill-proceed-btn" onclick="proceedToForm('Skrill')" disabled>
+                        <span class="btn-lock" id="skrill-lock">🔒</span>
+                        I've sent the money →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cancel -->
+        <p style="margin-top: 25px;">
+            <a href="shop.html" class="back-link">← Back to Shop</a>
+        </p>
+    </div>
+
+    <!-- MADE BY FOOTER -->
+    <footer class="made-by-footer">
+        <div class="made-by-inner">
+            <div class="made-by-avatar-wrapper">
+                <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="mh (otp_ontop32)" class="made-by-avatar"
+                    id="made-by-avatar">
+            </div>
+            <div class="made-by-text">
+                <span class="made-by-label">Made by</span>
+                <span class="made-by-name">mh (otp_ontop32)</span>
+            </div>
+            <div class="made-by-badge">
+                <a href="https://discord.gg/XSBH6CQf" target="_blank" class="made-by-discord-link">
+                    <img src="https://assets-global.website-files.com/6257adef93867e56f84d3092/636e0a6a49cf127bf92de1e2_icon_clyde_blurple_RGB.png"
+                        alt="Discord" style="width:20px; filter: brightness(0) invert(1);">
+                    Join Discord
+                </a>
+            </div>
+        </div>
+        <div class="made-by-copyright">© 2026 London Heat. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

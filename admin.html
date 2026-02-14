@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LONDON HEAT - Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div class="container" id="login-screen">
+        <div class="login-box" style="margin: 0 auto;">
+            <h2>Staff Access Portal</h2>
+            <p style="color: #666; margin-bottom: 20px;">Authorized Staff Only.</p>
+
+            <form id="admin-form" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label for="admin-email">📧 Staff Email</label>
+                    <input type="email" id="admin-email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">🔑 Access Key</label>
+                    <input type="password" id="password" placeholder="Enter secure key..." required>
+                </div>
+                <button type="submit" class="btn">Authenticate</button>
+                <div id="error-msg" class="error">Access Denied: Invalid email or key</div>
+            </form>
+
+            <p style="margin-top: 20px;">
+                <a href="index.html" style="color: #999; text-decoration: none;">&larr; Return to Shop</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SCREEN (Hidden by default) -->
+    <div class="dashboard-container" id="dashboard-screen">
+
+        <!-- HEADER -->
+        <div class="admin-header">
+            <div>
+                <h2 style="margin:0; color:white;">LONDON HEAT <span
+                        style="font-weight:normal; font-size:0.7em;">Admin</span></h2>
+                <div style="font-size: 0.9em; opacity: 0.8;">
+                    <span id="current-user">Staff</span> • <span id="current-role-badge"
+                        style="background:rgba(255,255,255,0.2); padding:2px 10px; border-radius:10px; font-size:0.85em;">Staff</span>
+                </div>
+            </div>
+            <button onclick="logout()" class="btn"
+                style="width:auto; padding: 8px 15px; background: rgba(255,255,255,0.2);">Logout</button>
+        </div>
+
+        <!-- 1. SYSTEM STATUS -->
+        <h3 style="color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px;">📊 System Overview</h3>
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="stat-title">System Status</div>
+                <div class="stat-value status-online">ONLINE</div>
+                <p style="margin: 5px 0 0 0; color: #888; font-size: 0.8em;">Secure Gateway Active</p>
+            </div>
+            <div class="stat-card owner-only hidden">
+                <div class="stat-title">Total Orders</div>
+                <div class="stat-value" id="dash-total-orders" style="color:#1565c0;">0</div>
+                <p style="margin: 5px 0 0 0; color: #888; font-size: 0.8em;">All time</p>
+            </div>
+            <div class="stat-card owner-only hidden">
+                <div class="stat-title">Total Revenue</div>
+                <div class="stat-value" id="dash-total-revenue" style="color:#43a047;">0€</div>
+                <p style="margin: 5px 0 0 0; color: #888; font-size: 0.8em;">Estimated from orders</p>
+            </div>
+            <div class="stat-card owner-only hidden">
+                <div class="stat-title">Products Active</div>
+                <div class="stat-value" id="dash-total-products" style="color:#ff9800;">0</div>
+                <p style="margin: 5px 0 0 0; color: #888; font-size: 0.8em;">In the shop</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Webhook Status</div>
+                <div class="stat-value status-online">ACTIVE</div>
+                <p style="margin: 5px 0 0 0; color: #888; font-size: 0.8em;">Listening for Orders</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Current Time</div>
+                <div class="stat-value" id="dash-time" style="font-size: 1.5em;">--:--</div>
+                <p style="margin: 5px 0 0 0; color: #888; font-size: 0.8em;">Server Time (Local)</p>
+            </div>
+        </div>
+
+        <!-- 2. ALL ORDERS (Staff + Owner) -->
+        <div class="staff-viewable hidden">
+            <h3 style="color: #333; margin-top: 40px; border-bottom: 2px solid #eee; padding-bottom: 10px;">📦 All
+                Orders
+            </h3>
+            <div class="admin-products-container">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                    <h4 style="margin:0; color:#1565c0;">Order History</h4>
+                    <input type="text" id="order-search-input" placeholder="🔍 Search orders..."
+                        style="width:250px; padding:8px 14px; border-radius:10px; border:2px solid #e0e0e0; font-family:'Poppins',sans-serif; font-size:0.85em;"
+                        oninput="renderAdminOrders()">
+                </div>
+                <div id="admin-orders-list"></div>
+            </div>
+        </div>
+
+        <!-- 3. QUICK ACTIONS (Owner only) -->
+        <div class="owner-only hidden">
+            <h3 style="color: #333; margin-top: 40px; border-bottom: 2px solid #eee; padding-bottom: 10px;">⚡ Quick
+                Actions</h3>
+            <div class="dashboard-grid">
+                <a href="https://discord.com/channels/@me" target="_blank" class="link-card"
+                    style="border-left-color: #5865F2;">
+                    <h4 style="margin:0; color: #5865F2;">View Purchase Logs (Discord)</h4>
+                    <p style="margin: 5px 0 0 0; color: #666; font-weight: normal;">Open Sales Channel &rarr;</p>
+                </a>
+                <a href="https://www.paypal.com/signin" target="_blank" class="link-card"
+                    style="border-left-color: #003087;">
+                    <h4 style="margin:0; color: #003087;">Open PayPal Dashboard</h4>
+                    <p style="margin: 5px 0 0 0; color: #666; font-weight: normal;">View Incoming Payments &rarr;</p>
+                </a>
+                <a href="https://account.skrill.com/wallet/ng/login" target="_blank" class="link-card"
+                    style="border-left-color: #811e68;">
+                    <h4 style="margin:0; color: #811e68;">Open Skrill Account</h4>
+                    <p style="margin: 5px 0 0 0; color: #666; font-weight: normal;">Check Wallet Balance &rarr;</p>
+                </a>
+                <!-- ONLY VISIBLE FOR SUPER ADMIN -->
+                <a href="https://analytics.google.com/" target="_blank" id="traffic-link" class="link-card hidden"
+                    style="border-left-color: #F4B400;">
+                    <h4 style="margin:0; color: #F4B400;">View Traffic Logs (Analytics)</h4>
+                    <p style="margin: 5px 0 0 0; color: #666; font-weight: normal;">Site Visitors Data &rarr;</p>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- 4. PRODUCT MANAGER (Owner only) -->
+        <div class="owner-only hidden">
+            <h3 style="color: #333; margin-top: 40px; border-bottom: 2px solid #eee; padding-bottom: 10px;">🛒 Product
+                Manager</h3>
+            <div class="admin-products-container">
+                <h4 style="margin-top:0; color:#1565c0;">Current Products</h4>
+                <div id="admin-products-list"></div>
+            </div>
+            <div class="admin-add-product">
+                <h4 style="margin-top:0; color:#1565c0;">➕ Add New Product</h4>
+                <form onsubmit="handleAddProduct(event)" class="admin-product-form">
+                    <div class="admin-form-row">
+                        <div class="form-group">
+                            <label for="new-product-name">Product Name *</label>
+                            <input type="text" id="new-product-name" placeholder="e.g. Custom Avatar" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-product-name-fr">French Name</label>
+                            <input type="text" id="new-product-name-fr" placeholder="e.g. Avatar Personnalisé">
+                        </div>
+                    </div>
+                    <div class="admin-form-row">
+                        <div class="form-group">
+                            <label for="new-product-price">Price (€) *</label>
+                            <input type="number" id="new-product-price" step="0.5" min="0.5" placeholder="5" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-product-desc">Description *</label>
+                        <input type="text" id="new-product-desc" placeholder="e.g. Get a custom avatar for your profile"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-product-desc-fr">French Description</label>
+                        <input type="text" id="new-product-desc-fr" placeholder="e.g. Obtenez un avatar personnalisé">
+                    </div>
+                    <button type="submit" class="btn" style="margin-top:10px;">➕ Add Product</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 5. STAFF MANAGEMENT (Super Admin Only) -->
+        <div id="staff-management-section" class="hidden">
+            <h3 style="color: #333; margin-top: 40px; border-bottom: 2px solid #eee; padding-bottom: 10px;">👥 Staff
+                Management</h3>
+            <div class="admin-products-container">
+                <h4 style="margin-top:0; color:#1565c0;">Authorized Staff Emails</h4>
+                <div id="staff-list"></div>
+                <div style="margin-top:15px; display:flex; gap:10px;">
+                    <input type="email" id="new-staff-email" placeholder="newstaff@email.com"
+                        style="flex:1; padding:10px 14px; border-radius:10px; border:2px solid #e0e0e0; font-family:'Poppins',sans-serif;">
+                    <select id="new-staff-role"
+                        style="padding:10px 14px; border-radius:10px; border:2px solid #e0e0e0; font-family:'Poppins',sans-serif;">
+                        <option value="staff">Staff</option>
+                        <option value="owner">Owner</option>
+                    </select>
+                    <button class="btn" style="width:auto; padding:10px 20px;" onclick="handleAddStaff()">➕
+                        Add</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h1>Admin Panel</h1>
+    <form id="emailForm">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <button type="submit">Submit</button>
+    </form>
+    <div id="options">
+        <h2>Options</h2>
+        <ul>
+            <li><a href="#">Manage Users</a></li>
+            <li><a href="#">View Reports</a></li>
+            <li><a href="#">Settings</a></li>
+            <li><a href="#">Logout</a></li>
+        </ul>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Clock
+        setInterval(() => {
+            const el = document.getElementById('dash-time');
+            if (el) el.textContent = new Date().toLocaleTimeString();
+        }, 1000);
+    </script>
+</body>
+
+</html>
